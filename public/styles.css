@@ -409,3 +409,32 @@ video {
    pointer-events:auto !important;
   }
 }
+
+/* Documentary story page — preview implementation */
+.story-hero{padding:clamp(5rem,12vw,10rem) 0 5rem;background:radial-gradient(circle at 80% 20%,rgba(217,16,27,.16),transparent 34%),var(--brand-black);border-bottom:1px solid var(--border);}
+.story-hero-inner{max-width:980px;}
+.story-kicker{color:var(--brand-grey);font-size:.78rem;letter-spacing:.24em;font-weight:700;}
+.story-hero h1{font-size:clamp(3.2rem,9vw,7.5rem);line-height:.94;letter-spacing:-.065em;margin:1.2rem 0;}
+.story-hero h1 span{color:var(--brand-red);}
+.story-intro{max-width:42rem;font-size:clamp(1.1rem,2vw,1.4rem);color:var(--brand-grey);}
+.story-byline{color:var(--muted);margin:1.5rem 0 2rem;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;}
+.story-section{padding:5rem 0;background:var(--brand-black);}
+.story-section-heading{max-width:760px;margin:0 auto 3.5rem;text-align:center;}
+.story-section-heading h2,.story-cta h2{font-size:clamp(2rem,5vw,3.6rem);margin:.5rem 0 1rem;}
+.story-section-heading p,.story-cta p{color:var(--muted);}
+.story-chapter{display:grid;grid-template-columns:minmax(130px,.35fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,4rem);padding:2.5rem 0;border-top:1px solid var(--border);}
+.story-number{color:var(--brand-yellow);font-size:.78rem;letter-spacing:.16em;font-weight:800;}
+.story-tag{color:var(--brand-red);font-size:.76rem;letter-spacing:.16em;font-weight:800;text-transform:uppercase;}
+.story-chapter h3{font-size:clamp(1.6rem,3.5vw,2.5rem);margin:.7rem 0;}
+.story-chapter-copy>p{max-width:55rem;color:var(--brand-grey);}
+.story-chapter blockquote{margin:1.5rem 0;padding:1rem 1.4rem;border-left:3px solid var(--brand-yellow);background:rgba(255,255,255,.035);font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.6;}
+.story-production-note{font-size:.82rem!important;color:var(--muted)!important;border-top:1px dashed var(--border);padding-top:.8rem;margin-top:1.2rem;}
+.story-athlete-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0;}
+.story-athlete-grid>div{padding:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.story-athlete-grid strong{color:var(--brand-yellow);font-size:.78rem;letter-spacing:.1em;}
+.story-athlete-grid p{color:var(--muted);font-size:.92rem;}
+.story-chapter-finale{border-bottom:1px solid var(--border);background:linear-gradient(90deg,rgba(198,168,107,.07),transparent);}
+.story-chapter-finale .story-tag{color:var(--brand-yellow);}
+.story-cta{padding:5rem 0;background:var(--surface);text-align:center;}
+.story-cta .hero-actions{justify-content:center;margin-top:2rem;}
+@media(max-width:700px){.story-chapter{grid-template-columns:1fr;gap:.8rem;padding:2rem 0;}.story-athlete-grid{grid-template-columns:1fr;}.story-hero{padding:4rem 0 3.5rem;}.story-hero h1{font-size:clamp(2.8rem,13vw,4.5rem);}}
