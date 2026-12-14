@@ -9,19 +9,28 @@ html, body {
 main { overflow-x: hidden; max-width: 100%; }
 
 :root {
-  --bg: #080808;
-  --obsidian: #080808;
-  --canvas: #F5F5F0;
-  --surface: var(--obsidian);
-  --surface-strong: #151515;
-  --text: #f5f5f5;
-  --muted: #a0a0a0;
-  --gold: #C6A86B; /* Core Gold */
-  --ice-blue: #A9D6E5;
-  --volt: #FFEB00;
-  --sage: #C8D5B9;
-  --accent: var(--gold);
-  --border: rgba(255,255,255,0.07);
+  /* AziziFitness core palette — visually sampled from Aziz's documentary */
+  --brand-black: #151515;
+  --brand-white: #FFFFFF;
+  --brand-grey: #D9D9D9;
+  --brand-red: #D9101B;
+  --brand-green: #078638;
+  --brand-yellow: #FFDE00;
+
+  /* Functional roles */
+  --bg: var(--brand-black);
+  --obsidian: var(--brand-black);
+  --canvas: var(--brand-grey);
+  --surface: #202020;
+  --surface-strong: #292929;
+  --text: var(--brand-white);
+  --muted: #B8B8B8;
+  --accent: var(--brand-red);
+  --gold: var(--brand-red);
+  --ice-blue: var(--brand-green);
+  --volt: var(--brand-yellow);
+  --sage: #E7E7E7;
+  --border: rgba(255,255,255,0.12);
   --font-display: 'Space Grotesk', sans-serif;
 }
 
@@ -128,7 +137,7 @@ video {
   html, body { overflow-x: hidden; }
 }
 .plan-card{position:relative;background:var(--surface-strong);border:1px solid var(--border);border-radius:24px;padding:2rem;box-shadow:var(--shadow);}
-.services-grid .plan-card{border-color:rgba(169,214,229,.38);}
+.services-grid .plan-card{border-color:rgba(7,134,56,.38);}
 .services-grid .plan-card:hover{border-color:var(--ice-blue);}
 .plan-card-popular{border-color:var(--accent);}
 .plan-card h3{margin:0 0 .8rem;font-size:1.25rem;}
@@ -136,7 +145,7 @@ video {
 .plan-price span{font-size:1rem;color:var(--muted);}
 .plan-card ul{list-style:none;padding:0;margin:0 0 1.5rem;color:var(--muted);}
 .plan-card li{margin-bottom:.8rem;}
-.badge{position:absolute;top:1.5rem;right:1.5rem;background:var(--accent);color:#fff;padding:.45rem .9rem;border-radius:999px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;animation:badge-pulse 2.5s ease-in-out infinite;box-shadow:0 16px 24px rgba(198,168,107,0.25);}
+.badge{position:absolute;top:1.5rem;right:1.5rem;background:var(--accent);color:#fff;padding:.45rem .9rem;border-radius:999px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;animation:badge-pulse 2.5s ease-in-out infinite;box-shadow:0 16px 24px rgba(217,16,27,0.25);}
 @keyframes badge-pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.05);opacity:0.9;}}
 .section-split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;}
 .section-split.reverse{direction:rtl;}
