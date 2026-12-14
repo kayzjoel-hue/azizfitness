@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600" role="img" aria-labelledby="title desc">
+<title id="title">AZIZIFITNESS — Logo 2 — Primary stacked lockup</title>
+<desc id="desc">Red square with bold white A, yellow and blue accent bars, black AZIZIFITNESS wordmark and strength, conditioning, performance descriptor on an off-white background.</desc>
+<rect width="1600" height="1600" fill="#F7F6F2"/>
+<g transform="translate(0 20)">
+  <rect x="520" y="170" width="560" height="560" rx="18" fill="#E52323"/>
+  <path d="M800 265 L610 650 H735 L800 510 L865 650 H990 Z" fill="#FFFFFF"/>
+  <rect x="465" y="760" width="670" height="22" fill="#F8BD00"/>
+  <rect x="585" y="802" width="430" height="22" fill="#2457D6"/>
+  <text x="800" y="1060" text-anchor="middle" font-family="Inter Display, Inter, Arial, sans-serif" font-size="132" font-weight="900" letter-spacing="-2.5" fill="#111111">AZIZIFITNESS</text>
+  <text x="800" y="1150" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="7.5" fill="#111111">STRENGTH  •  CONDITIONING  •  PERFORMANCE</text>
+</g>
+</svg>
