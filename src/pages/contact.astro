@@ -27,6 +27,8 @@ import Layout from '../layouts/Layout.astro';
         <form id="premium-contact-form" class="card-highlight">
           <h3>Start your upgrade</h3>
           <p class="form-intro">A few details help us send you to the right service and destination.</p>
+          <p class="form-context" data-enquiry-context role="status" aria-live="polite" hidden></p>
+          <input type="hidden" name="plan" value="">
           <input type="text" name="name" placeholder="Full Name" required>
           <input type="email" name="email" placeholder="Email Address" required>
           <input type="tel" name="phone" placeholder="Phone (optional)">
@@ -68,9 +70,33 @@ import Layout from '../layouts/Layout.astro';
   const params = new URLSearchParams(window.location.search);
   const requestedInterest = params.get('interest');
   const requestedCoach = params.get('coach');
+  const requestedPlan = params.get('plan');
   const interestField = form?.elements.namedItem('interest');
+  const planField = form?.elements.namedItem('plan');
+  const context = form?.querySelector<HTMLElement>('[data-enquiry-context]');
+  const planLabels: Record<string, string> = {
+    monthly: 'Monthly',
+    annual: 'Annual',
+    student: 'Student',
+    corporate: 'Corporate',
+  };
+  const selectedPlan = requestedPlan ? planLabels[requestedPlan] : undefined;
+  const coachLabels: Record<string, string> = {
+    'ernest-mutsinze': 'Ernest Mutsinze',
+  };
+  const selectedCoach = requestedCoach ? coachLabels[requestedCoach] : undefined;
+
   if (interestField instanceof HTMLSelectElement && requestedInterest && [...interestField.options].some((option) => option.value === requestedInterest)) {
     interestField.value = requestedInterest;
+  }
+  if (planField instanceof HTMLInputElement && selectedPlan) planField.value = requestedPlan || '';
+  const contextLines = [
+    selectedPlan ? `Selected membership: ${selectedPlan}` : '',
+    selectedCoach ? `Coach requested: ${selectedCoach}` : '',
+  ].filter(Boolean);
+  if (context && contextLines.length) {
+    context.textContent = contextLines.join(' · ');
+    context.hidden = false;
   }
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -81,6 +107,10 @@ import Layout from '../layouts/Layout.astro';
     const data = new FormData(form);
     const service = String(data.get('interest'));
     const location = String(data.get('location')).replace('-', ' ');
+    const plan = String(data.get('plan') || '');
+    const planLabel = planLabels[plan];
+    const baseMessage = String(data.get('goals') || 'I would like help choosing the right option.');
+    const message = planLabel ? `${baseMessage}\nSelected membership plan: ${planLabel}.` : baseMessage;
     const idempotencyKey = crypto.randomUUID();
     if (status) status.textContent = 'Sending your enquiry securely…';
     const response = await fetch('/api/enquiry', {
@@ -93,7 +123,7 @@ import Layout from '../layouts/Layout.astro';
         clientName: data.get('name'),
         clientEmail: data.get('email'),
         clientPhone: data.get('phone'),
-        message: data.get('goals') || 'I would like help choosing the right option.',
+        message,
         consent: data.get('consent') === 'on',
         idempotencyKey,
       }),
