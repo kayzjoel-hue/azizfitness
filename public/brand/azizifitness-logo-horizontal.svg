@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="620" viewBox="0 0 1800 620" role="img" aria-labelledby="title desc">
+<title id="title">AZIZIFITNESS — Logo 2 — Horizontal lockup</title>
+<desc id="desc">Horizontal Logo 2 identity with red square and white A, yellow and blue accents, black AZIZIFITNESS wordmark and descriptor.</desc>
+<rect width="1800" height="620" fill="#F7F6F2"/>
+<g transform="translate(90 70)">
+  <rect x="0" y="0" width="440" height="440" rx="16" fill="#E52323"/>
+  <path d="M220 70 L72 370 H170 L220 255 L270 370 H368 Z" fill="#FFFFFF"/>
+  <rect x="0" y="465" width="440" height="18" fill="#F8BD00"/>
+  <rect x="78" y="500" width="284" height="18" fill="#2457D6"/>
+</g>
+<text x="620" y="300" font-family="Inter Display, Inter, Arial, sans-serif" font-size="142" font-weight="900" letter-spacing="-3" fill="#111111">AZIZIFITNESS</text>
+<text x="628" y="385" font-family="Inter, Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="6.5" fill="#111111">STRENGTH  •  CONDITIONING  •  PERFORMANCE</text>
+</svg>
