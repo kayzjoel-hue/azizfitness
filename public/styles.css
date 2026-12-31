@@ -443,3 +443,43 @@ video {
 .story-cta{padding:5rem 0;background:var(--surface);text-align:center;}
 .story-cta .hero-actions{justify-content:center;margin-top:2rem;}
 @media(max-width:700px){.story-chapter{grid-template-columns:1fr;gap:.8rem;padding:2rem 0;}.story-athlete-grid{grid-template-columns:1fr;}.story-hero{padding:4rem 0 3.5rem;}.story-hero h1{font-size:clamp(2.8rem,13vw,4.5rem);}}
+
+
+/* Privacy Policy footer action — visible, accessible, and secondary to primary CTAs */
+.site-footer nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.site-footer .footer-privacy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.68rem 1.1rem;
+  border: 1px solid #8F79E8;
+  border-radius: 999px;
+  background: #6F4FC6;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  box-shadow: 0 8px 22px rgba(111, 79, 198, 0.24);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.site-footer .footer-privacy-link:hover {
+  background: #8061D8;
+  border-color: #A894F0;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(111, 79, 198, 0.34);
+}
+
+.site-footer .footer-privacy-link:focus-visible {
+  outline: 3px solid #C8B9FF;
+  outline-offset: 3px;
+}
