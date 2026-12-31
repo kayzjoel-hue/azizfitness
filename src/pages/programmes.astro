@@ -1,6 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { programmes } from '../data/registry';
+const programmeEnquiryUrl = (programme: (typeof programmes)[number]) => {
+  const interest = programme.slug === 'personal-training'
+    ? 'pt'
+    : programme.slug === 'inclusive-fitness'
+      ? 'inclusive'
+      : 'basketball-development';
+  const params = new URLSearchParams({ interest });
+  if (programme.coachSlugs[0]) params.set('coach', programme.coachSlugs[0]);
+  return `/contact?${params.toString()}`;
+};
 ---
 <Layout title="AZIZFITNESS | Programmes">
   <section class="section section-light">
@@ -17,7 +27,7 @@ import { programmes } from '../data/registry';
             <h2>{programme.name}</h2>
             <p><strong>For:</strong> {programme.audience}</p>
             <p>{programme.description}</p>
-            <a class="btn btn-secondary" href={programme.category === 'Youth' ? '/youth' : programme.category === 'Inclusive / Adaptive' ? '/inclusive' : '/contact'}>Ask about this programme</a>
+            <a class="btn btn-secondary" href={programmeEnquiryUrl(programme)}>Ask about this programme</a>
           </article>
         ))}
       </div>
